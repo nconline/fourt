@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fourt Pilates Academy - Landing Page</title>
+  <style>
+    :root {
+      --primary: #2b6cb0;
+      --accent: #38b2ac;
+      --dark: #1a202c;
+      --light: #f7fafc;
+      --muted: #718096;
+      --bg: #f9e8ee;
+      --brand: #0d9488;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; background: var(--bg); color: var(--dark); }
+    a { color: var(--primary); text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header hero */
+    header.hero {
+      position: relative;
+      min-height: 70vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #fff;
+      background: url('https://fourt.vn/wp-content/uploads/2025/07/FOURT-WEB-COVER-DRAFT1-01-2.jpg') center/cover no-repeat;
+    }
+    header.hero::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.35));
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      padding: 40px 20px;
+    }
+    .brand {
+      font-size: clamp(28px, 6vw, 52px);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #fff;
+      margin-bottom: 10px;
+      text-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    .subtitle {
+      font-size: clamp(15px, 2.5vw, 20px);
+      color: #e2e8f0;
+      margin-bottom: 24px;
+    }
+    .cta-group {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    }
+    .btn {
+      border: none; cursor: pointer;
+      padding: 12px 18px; border-radius: 10px;
+      font-weight: 700; transition: transform 0.08s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(13,148,136,0.35); }
+    .btn-outline { background: rgba(255,255,255,0.15); color: #fff; backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.25); }
+    .btn-outline:hover { background: rgba(255,255,255,0.25); transform: translateY(-1px); }
+    .scroll-hint { margin-top: 14px; font-size: 14px; color: #cbd5e1; }
+
+    /* Sections */
+    section { padding: 60px 0; }
+    .section-title {
+      font-size: clamp(22px, 3.5vw, 30px);
+      font-weight: 800;
+      margin: 0 0 16px;
+      color: var(--dark);
+    }
+    .section-subtitle { color: var(--muted); max-width: 760px; }
+
+    /* Intro */
+    .intro {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .intro-card {
+      background: var(--light);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .intro-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .intro-list li { display: flex; gap: 10px; align-items: flex-start; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #edf2f7; color: var(--dark);
+      padding: 8px 12px; border-radius: 999px; font-weight: 700;
+    }
+
+    /* Forms */
+    .form-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+    .grid {
+      display: grid; gap: 14px;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+    .grid-1 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    @media (max-width: 900px) {
+      .intro { grid-template-columns: 1fr; }
+      .grid, .grid-3 { grid-template-columns: 1fr; }
+    }
+    label { font-weight: 700; font-size: 14px; color: var(--dark); display: inline-block; margin-bottom: 8px; }
+    input, select, textarea {
+      width: 100%; padding: 12px 12px; border-radius: 10px;
+      border: 1px solid #cbd5e1; background: #fff; color: var(--dark);
+      font-size: 15px;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    .help { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+    .note { background: #fef9c3; color: #7c6f14; border: 1px solid #fde68a; padding: 10px 12px; border-radius: 10px; font-size: 13px; }
+
+    /* Pricing */
+    .price-row {
+      display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0,1fr));
+    }
+    @media (max-width: 680px) {
+      .price-row { grid-template-columns: 1fr; }
+    }
+    .total {
+      font-weight: 800; font-size: 18px; color: var(--primary);
+      padding: 12px; background: #f1f5f9; border-radius: 10px; border: 1px solid #e2e8f0;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      display: grid; gap: 18px;
+      grid-template-columns: repeat(5, minmax(0,1fr));
+    }
+    @media (max-width: 1000px) { .testimonials { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 640px) { .testimonials { grid-template-columns: repeat(2, 1fr); } }
+    .testimonial {
+      border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #fff;
+    }
+    .testimonial img { aspect-ratio: 1/1; object-fit: cover; }
+    .testimonial .info { padding: 10px 12px; }
+    .name { font-weight: 800; font-size: 14px; }
+    .quote { color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+    /* Footer / contact */
+    footer { background: var(--dark); color: #e2e8f0; }
+    .contact-grid { display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0,1fr)); }
+    @media (max-width: 800px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-item { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px; }
+    .contact-item h4 { margin: 0 0 8px; color: #fff; }
+    .contact-list { margin: 0; padding-left: 18px; }
+
+    /* Sticky mini nav (optional) */
+    .mini-nav {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9); backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .mini-nav .container { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; }
+    .mini-nav .links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .mini-nav a { font-weight: 700; color: var(--dark); padding: 8px 10px; border-radius: 8px; }
+    .mini-nav a:hover { background: #f1f5f9; }
+  </style>
+</head>
+<body>
+
+  <!-- Hero header -->
+  <header class="hero" id="hero">
+    <div class="hero-content container">
+     
+        <button class="btn btn-primary" onclick="scrollToId('trial')">Đăng ký tập thử</button>
+        <button class="btn btn-outline" onclick="scrollToId('package')">Đăng ký gói tập</button>
+     
+  </header>
+
+  <!-- Sticky mini navigation -->
+  <div class="mini-nav">
+    <div class="container">
+      <div class="badge">Fourt Pilates Academy</div>
+      <div class="links">
+        <a href="#intro">Giới thiệu</a>
+        <a href="#trial">Tập thử</a>
+        <a href="#package">Gói tập</a>
+        <a href="#reviews">Học viên nói gì?</a>
+        <a href="#contact">Liên hệ</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Intro section -->
+  <section id="intro">
+    <div class="container">
+      <h2 class="section-title">Giới thiệu</h2>
+      <div class="intro">
+        <div>
+          <p class="section-subtitle">
+            Ra đời từ năm 2019, FourT Pilates Academy tự hào là thương hiệu tiên phong trong lĩnh vực tập luyện – chăm sóc sức khỏe – sắc đẹp chuyên biệt, đặc biệt dành cho phụ nữ hiện đại. Không đơn thuần là nơi tập luyện, FourT là hành trình giúp bạn hiểu – kết nối – yêu lại chính mình, qua sự dẫn dắt của triết lý cốt lõi: Tâm trí – Cơ thể – Tinh thần.
+          </p>
+          <div class="intro-card">
+            <ul class="intro-list">
+              <li>
+                <span class="badge">Kỹ thuật chuẩn</span>
+                <span>Tập trung vào kiểm soát, hít thở, chính xác và flow — nền tảng tạo nên thân – tâm – trí cân bằng.</span>
+              </li>
+              <li>
+                <span class="badge">Huấn luyện viên chuyên nghiệp</span>
+                <span>Được đào tạo bài bản, theo dõi sát sao từng động tác, điều chỉnh phù hợp từng cơ địa.</span>
+              </li>
+              <li>
+                <span class="badge">Phòng tập hiện đại</span>
+                <span>Máy móc tiêu chuẩn quốc tế, không gian sạch – riêng tư, lịch tập linh hoạt.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <img src="https://fourt.vn/wp-content/uploads/2025/07/FOURT-VINHOMES-1.png" alt="Fourt Pilates studio" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trial registration form -->
+  <section id="trial">
+    <div class="container">
+      <h2 class="section-title">Đăng ký tập thử</h2>
+      <div class="form-card">
+        <form id="trialForm" method="POST" action="YOUR_GOOGLE_APPS_SCRIPT_URL_TRIAL">
+          <!-- Gợi ý: thay action bằng URL Apps Script để ghi vào Google Sheet -->
+          <input type="hidden" name="formType" value="trial" />
+          <div class="grid">
+            <div>
+              <label for="trial_name">Tên hội viên</label>
+              <input id="trial_name" name="name" type="text" placeholder="VD: Nguyễn Thu Hà" required />
+            </div>
+            <div>
+              <label for="trial_phone">Số điện thoại</label>
+              <input id="trial_phone" name="phone" type="tel" inputmode="tel" placeholder="VD: 09x xxx xxxx" required />
+            </div>
+            <div>
+              <label for="trial_branch">Cơ sở muốn đăng ký trải nghiệm</label>
+              <select id="trial_branch" name="branch" required>
+                <option value="" disabled selected>— Chọn cơ sở —</option>
+                <option value="Fourt - Tràng Tiền, Hoàn Kiếm">Tràng Tiền, Hoàn Kiếm</option>
+                <option value="Fourt - Tây Hồ">Tây Hồ</option>
+                <option value="Fourt - Long Biên">Long Biên</option>
+                <option value="Fourt - Vinhomes Ocean Park (Da Tốn)">Vinhomes Ocean Park (Da Tốn)</option>
+                <option value="Fourt - Cầu Giấy">Cầu Giấy</option>
+              </select>
+            </div>
+            <div>
+              <label for="trial_datetime">Ngày giờ đăng ký trải nghiệm</label>
+              <input id="trial_datetime" name="datetime" type="datetime-local" />
+              <div class="help">Bạn có thể để trống để trao đổi trực tiếp với tư vấn viên.</div>
+            </div>
+            <div class="grid-1">
+              <label for="trial_condition">Bệnh lý / hiện trạng cơ thể (nếu có)</label>
+              <textarea id="trial_condition" name="condition" placeholder="VD: đau lưng, thoát vị đĩa đệm, cổ vai gáy..."></textarea>
+            </div>
+            <div class="grid-1">
+              <label for="trial_goal">Mục đích của việc đi tập Pilates</label>
+              <textarea id="trial_goal" name="goal" placeholder="VD: giảm đau, chỉnh tư thế, phục hồi sau chấn thương, săn chắc..."></textarea>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Đặt lịch tập thử</button>
+            <span class="note">Sau khi gửi, tư vấn viên sẽ liên hệ xác nhận lịch trong giờ làm việc.</span>
+          </div>
+          <div id="trialStatus" class="help" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Package registration form -->
+  <section id="package">
+    <div class="container">
+      <h2 class="section-title">Đăng ký gói tập</h2>
+      <div class="form-card">
+        <form id="packageForm" method="POST" action="YOUR_GOOGLE_APPS_SCRIPT_URL_PACKAGE">
+          <!-- Thay action bằng URL Apps Script để ghi vào Google Sheet -->
+          <input type="hidden" name="formType" value="package" />
+          <div class="grid">
+            <div>
+              <label for="pkg_name">Tên hội viên</label>
+              <input id="pkg_name" name="name" type="text" placeholder="VD: Trần Minh Quân" required />
+            </div>
+            <div>
+              <label for="pkg_phone">Số điện thoại</label>
+              <input id="pkg_phone" name="phone" type="tel" inputmode="tel" placeholder="VD: 09x xxx xxxx" required />
+            </div>
+            <div>
+              <label for="pkg_branch">Cơ sở muốn đăng ký</label>
+              <select id="pkg_branch" name="branch" required>
+                <option value="" disabled selected>— Chọn cơ sở —</option>
+                <option value="Fourt - Tràng Tiền, Hoàn Kiếm">Tràng Tiền, Hoàn Kiếm</option>
+                <option value="Fourt - Tây Hồ">Tây Hồ</option>
+                <option value="Fourt - Long Biên">Long Biên</option>
+                <option value="Fourt - Vinhomes Ocean Park (Da Tốn)">Vinhomes Ocean Park (Da Tốn)</option>
+                <option value="Fourt - Cầu Giấy">Cầu Giấy</option>
+              </select>
+            </div>
+            <div>
+              <label for="pkg_mode">Hình thức tập luyện</label>
+              <select id="pkg_mode" name="mode" required>
+                <option value="" disabled selected>— Chọn hình thức —</option>
+                <option value="1:1">Lớp cá nhân (1:1)</option>
+                <option value="1:6">Lớp nhóm (1:6)</option>
+              </select>
+            </div>
+
+            <!-- Sessions and unit price -->
+            <div>
+              <label for="pkg_sessions">Gói tập - số buổi</label>
+              <select id="pkg_sessions" name="sessions" required>
+                <option value="" disabled selected>— Chọn số buổi —</option>
+                <option value="12">12 buổi</option>
+                <option value="24">24 buổi</option>
+                <option value="36">36 buổi</option>
+                <option value="48">48 buổi</option>
+                <option value="72">72 buổi</option>
+                <option value="108">108 buổi</option>
+                <option value="144">144 buổi</option>
+                <option value="custom">Tự chọn (>144)</option>
+              </select>
+              <div class="help">Nếu chọn “Tự chọn”, nhập số buổi lớn hơn 144 ở ô bên dưới.</div>
+            </div>
+            <div>
+              <label for="pkg_custom_sessions">Số buổi tự chọn (>144)</label>
+              <input id="pkg_custom_sessions" name="custom_sessions" type="number" min="145" placeholder="VD: 160" disabled />
+            </div>
+
+            <!-- Price row -->
+            <div class="grid-1">
+              <div class="price-row">
+                <div>
+                  <label for="pkg_unit_price">Đơn giá tham khảo / buổi</label>
+                  <input id="pkg_unit_price" name="unit_price" type="text" inputmode="numeric" readonly />
+                  <div class="help">Tự động theo số buổi và hình thức tập đã chọn.</div>
+                </div>
+                <div>
+                  <label for="pkg_total">Tổng số tiền gói tập</label>
+                  <input id="pkg_total" name="total_price" type="text" inputmode="numeric" readonly />
+                </div>
+                <div class="total" id="totalText">Tổng: —</div>
+              </div>
+            </div>
+
+            <!-- Discount -->
+            <div>
+              <label for="pkg_discount_code">Code giảm giá / khuyến mại</label>
+              <input id="pkg_discount_code" name="discount_code" type="text" placeholder="VD: FOURTONLINE10" />
+              <div class="help">Code áp dụng khi đăng ký online hoặc chương trình khuyến mại hiện hành.</div>
+            </div>
+            <div>
+              <label for="pkg_discount_amount">Số tiền giảm (VND)</label>
+              <input id="pkg_discount_amount" name="discount_amount" type="number" min="0" step="1000" placeholder="VD: 50000" />
+              <div class="help">Sẽ trừ trực tiếp vào tổng. (Có thể xác nhận lại với tư vấn)</div>
+            </div>
+
+            <!-- Payable -->
+            <div>
+              <label for="pkg_payable">Số tiền phải trả sau giảm</label>
+              <input id="pkg_payable" name="payable" type="text" inputmode="numeric" readonly />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Đặt gói tập ngay</button>
+            <span class="note">Giữ chỗ lịch tập khi hoàn tất đăng ký. Tư vấn viên sẽ liên hệ xác nhận.</span>
+          </div>
+          <div id="packageStatus" class="help" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="reviews">
+    <div class="container">
+      <h2 class="section-title">Học viên nói gì?</h2>
+      <p class="section-subtitle">Cảm nhận thực tế từ những gương mặt quen thuộc tập luyện tại Fourt Pilates Academy.</p>
+      <div class="testimonials">
+        <div class="testimonial">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=800&auto=format&fit=crop" alt="Học viên 1" />
+          <div class="info">
+            <div class="name">Hoa hậu A</div>
+            <div class="quote">“Form chuẩn, core khỏe lên từng tuần.”</div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop" alt="Học viên 2" />
+          <div class="info">
+            <div class="name">Ca sĩ B</div>
+            <div class="quote">“Không gian riêng tư, lịch linh hoạt.”</div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=800&auto=format&fit=crop" alt="Học viên 3" />
+          <div class="info">
+            <div class="name">MC C</div>
+            <div class="quote">“HLV chỉnh từng động tác, đỡ đau lưng rõ.”</div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f5e?q=80&w=800&auto=format&fit=crop" alt="Học viên 4" />
+          <div class="info">
+            <div class="name">Diễn viên D</div>
+            <div class="quote">“Classic Pilates cho kết quả bền vững.”</div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop" alt="Học viên 5" />
+          <div class="info">
+            <div class="name">Doanh nhân E</div>
+            <div class="quote">“Tư thế cải thiện, ngủ sâu hơn.”</div>
+          </div>
+        </div>
+      </div>
+      <div class="help" style="margin-top:10px;">Bạn có thể thay ảnh và tên người nổi tiếng thực tế tại Fourt.</div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <footer id="contact">
+    <div class="container">
+      <h2 class="section-title" style="color:#fff;">Liên hệ</h2>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <h4>Địa chỉ phòng tập</h4>
+          <ul class="contact-list">
+            <li>Fourt - Tràng Tiền, Hoàn Kiếm, Hà Nội</li>
+            <li>Fourt - Tây Hồ, Hà Nội</li>
+            <li>Fourt - Long Biên, Hà Nội</li>
+            <li>Fourt - Vinhomes Ocean Park (Da Tốn), Hà Nội</li>
+            <li>Fourt - Cầu Giấy, Hà Nội</li>
+          </ul>
+        </div>
+        <div class="contact-item">
+          <h4>Website</h4>
+          <p><a href="https://fourt.vn" target="_blank" rel="noopener noreferrer">fourt.vn</a></p>
+        </div>
+        <div class="contact-item">
+          <h4>Hotline</h4>
+          <p>098.930.8986</p>
+        </div>
+      </div>
+      <p class="help" style="margin-top:10px;">Cập nhật danh sách cơ sở theo thực tế hoạt động.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll helper
+    function scrollToId(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Pricing logic
+    const modeSelect = document.getElementById('pkg_mode');
+    const sessionsSelect = document.getElementById('pkg_sessions');
+    const customSessionsInput = document.getElementById('pkg_custom_sessions');
+    const unitPriceInput = document.getElementById('pkg_unit_price');
+    const totalPriceInput = document.getElementById('pkg_total');
+    const discountCodeInput = document.getElementById('pkg_discount_code');
+    const discountAmountInput = document.getElementById('pkg_discount_amount');
+    const payableInput = document.getElementById('pkg_payable');
+    const totalText = document.getElementById('totalText');
+
+    // Unit price table
+    const unitPriceTable = {
+      "1:1": { "12": 1000000, "24": 900000, "36": 850000, "48": 800000, "72": 750000, "108": 700000, "144": 650000, "gt144": 600000 },
+      "1:6": { "12": 400000, "24": 380000, "36": 350000, "48": 320000, "72": 300000, "108": 250000, "144": 200000, "gt144": 180000 }
+    };
+
+    function formatVND(n) {
+      if (typeof n !== 'number' || isNaN(n)) return '—';
+      return new Intl.NumberFormat('vi-VN').format(n) + ' VND';
+    }
+
+    function calcPricing() {
+      const mode = modeSelect.value;
+      let sessions = sessionsSelect.value;
+      let actualSessions = 0;
+
+      // Handle custom sessions
+      if (sessions === 'custom') {
+        const customVal = parseInt(customSessionsInput.value, 10);
+        if (!isNaN(customVal) && customVal >= 145) {
+          actualSessions = customVal;
+        } else {
+          actualSessions = 0; // invalid custom input
+        }
+      } else {
+        actualSessions = parseInt(sessions || '0', 10);
+      }
+
+      // Unit price
+      let unit = 0;
+      if (mode && actualSessions > 0) {
+        if (actualSessions === 12 || actualSessions === 24 || actualSessions === 36 ||
+            actualSessions === 48 || actualSessions === 72 || actualSessions === 108 || actualSessions === 144) {
+          unit = unitPriceTable[mode][String(actualSessions)];
+        } else if (actualSessions > 144) {
+          unit = unitPriceTable[mode]['gt144'];
+        }
+      }
+
+      // Total and payable
+      const total = unit * actualSessions;
+      const discountAmt = parseInt(discountAmountInput.value || '0', 10);
+      const payable = Math.max(total - (isNaN(discountAmt) ? 0 : discountAmt), 0);
+
+      // Update UI
+      unitPriceInput.value = formatVND(unit);
+      totalPriceInput.value = formatVND(total);
+      payableInput.value = formatVND(payable);
+      totalText.textContent = 'Tổng: ' + formatVND(payable);
+    }
+
+    // Enable/disable custom sessions
+    sessionsSelect.addEventListener('change', () => {
+      const isCustom = sessionsSelect.value === 'custom';
+      customSessionsInput.disabled = !isCustom;
+      if (!isCustom) {
+        customSessionsInput.value = '';
+      }
+      calcPricing();
+    });
+    modeSelect.addEventListener('change', calcPricing);
+    customSessionsInput.addEventListener('input', calcPricing);
+    discountAmountInput.addEventListener('input', calcPricing);
+
+    // Initialize
+    calcPricing();
+
+    // Optional: basic client-side form submit status (useful once Apps Script is set)
+    function attachStatus(formId, statusId) {
+      const form = document.getElementById(formId);
+      const status = document.getElementById(statusId);
+      form.addEventListener('submit', function (e) {
+        // Allow default submission; also show a status hint
+        status.textContent = 'Đang gửi thông tin, vui lòng chờ...';
+      });
+    }
+    attachStatus('trialForm', 'trialStatus');
+    attachStatus('packageForm', 'packageStatus');
+  </script>
+</body>
+</html>
